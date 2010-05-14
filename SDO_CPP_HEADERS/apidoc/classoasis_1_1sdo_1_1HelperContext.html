@@ -44,7 +44,7 @@
 <tr><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classoasis_1_1sdo_1_1RefCountingPointer.html">DataObjectPtr</a>&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoasis_1_1sdo_1_1HelperContext.html#a09561be5c030be6d18be293e68b7a895">import</a> (<a class="el" href="classoasis_1_1sdo_1_1RefCountingPointer.html">DataObjectPtr</a> &amp;object) const =0</td></tr>
 </table>
 <hr/><a name="_details"></a><h2>Detailed Description</h2>
-<p>This interface represents a helper execution context. The set of helpers returned by the methods in this interface have visibility to the same <a class="el" href="classoasis_1_1sdo_1_1SDO.html">SDO</a> metadata, that is, they execute in the same "scope". </p>
+<p>This interface represents a helper execution context. The set of helpers returned by the member functions in this interface have visibility to the same <a class="el" href="classoasis_1_1sdo_1_1SDO.html">SDO</a> metadata, that is, they execute in the same "scope". </p>
 <hr/><h2>Member Function Documentation</h2>
 <a class="anchor" id="aa3bd51db5736aba81ea03c6ee3939b47"></a><!-- doxytag: member="oasis::sdo::HelperContext::getCopyHelper" ref="aa3bd51db5736aba81ea03c6ee3939b47" args="() const =0" -->
 <div class="memitem">
@@ -195,7 +195,7 @@
 </div>
 <div class="memdoc">
 <p>import is used to move data between contexts.</p>
-<p>Consider object O1, where O1.getType() is T1 and where T1.getHelperContext() is C1 and Consider a context C2 that defines a <a class="el" href="classoasis_1_1sdo_1_1Type.html">Type</a>, T2, that is compatible to T1, then DataObjectPtr O2 = C2..import(O1); returns a DataObjectPtr O2 such that 1. O2.getType() is T2 2. If P1.getType().isDataType() is true then O1.get(P1)==O2.get(P2) 3. If P1.getType().isDataType() is false, then if O1.get(P1) is null, O2.get(P2) is null, otherwise O2.get(P2)==C2.project(O1.get(P1))</p>
+<p>Consider object O1, where O1.getType() is T1 and where T1.getHelperContext() is C1 and Consider a context C2 that defines a <a class="el" href="classoasis_1_1sdo_1_1Type.html">Type</a>, T2, that is compatible to T1, then DataObjectPtr O2 = C2.import(O1); returns a DataObjectPtr O2 such that 1. O2.getType() is T2 2. If P1.getType().isDataType() is true then O1.getString(P1)==O2.getString(P2) 3. If P1.getType().isDataType() is false, then if O1.isNull(P1) is true, O2.isNull(P2) is true, otherwise O2.getDateObject(P2)==C2.import(O1.getDataObject(P1))</p>
 <p>If O1 and O2 are both sequenced, then the order of the elements in the sequences will match. If C2 does not define a type that is compatible to T1 the project throws an <a class="el" href="classoasis_1_1sdo_1_1SDOIllegalArgumentException.html">SDOIllegalArgumentException</a>. </p>
 <dl><dt><b>Parameters:</b></dt><dd>
   <table border="0" cellspacing="2" cellpadding="0">

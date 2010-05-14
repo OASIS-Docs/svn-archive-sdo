@@ -15,6 +15,7 @@
 
 #include "oasis/sdo/RefCountingPointer.h"
 #include <string>
+#include <map>
 #include <iostream>
 
 namespace oasis {
@@ -37,7 +38,7 @@ public:
 
 	/**
 	 * Define the XML Schema as Types.
-	 * The Types are available through {@link TypeHelper#getType} methods.
+	 * The Types are available through {@link TypeHelper#getType}.
 	 * @param schemaFile file to read the XML Schema from.
 	 * @return the defined Types. Not all of the XML Schema types cause an SDO
 	 *   type to be defined (for example in case of duplicates), the returned
@@ -47,7 +48,7 @@ public:
 	virtual const TypeList& defineFile(const std::string& schemaFile) = 0;
 	/**
 	 * Define the XML Schema as Types.
-	 * The Types are available through {@link TypeHelper#getType} methods.
+	 * The Types are available through {@link TypeHelper#getType}.
 	 * @param schema istream to read the XML Schema from.
 	 * @return the defined Types. Not all of the XML Schema types cause an SDO
 	 *   type to be defined (for example in case of duplicates), the returned
@@ -57,7 +58,7 @@ public:
 	virtual const TypeList& define(std::istream& schema) = 0;
 	/**
 	 * Define the XML Schema as Types.
-	 * The Types are available through {@link TypeHelper#getType} methods.
+	 * The Types are available through {@link TypeHelper#getType}.
 	 * @param schema the XML Schema.
 	 * @return the defined Types. Not all of the XML Schema types cause an SDO
 	 *   type to be defined (for example in case of duplicates), the returned
@@ -68,6 +69,7 @@ public:
 
 	/**
 	 * Generate an XML Schema Declaration (XSD) from Types.
+	 * Same as generate(types, null);
 	 * @param types a List containing the Types
 	 * @return a String containing the generated XSD.
 	 * @throws SDOIllegalArgumentException if the XSD could not be generated.
@@ -75,49 +77,26 @@ public:
 	virtual std::string generate(const TypeList& types) const = 0;
 	/**
 	 * Generate an XML Schema Declaration (XSD) from Types.
+	 * Round trip from SDO to XSD to SDO is supported.
+	 * Round trip from XSD to SDO to XSD is not supported.
+	 *  Use the original schema if one exists instead of generating a new one, as
+	 *  the generated XSD validates a different set of documents than the original XSD.
+	 * Generating an XSD does not affect the XSDHelper or the Types.
+	 * The Types must all have the same URI.
+	 * The result is a String containing the generated XSD.
+	 * All Types referenced with the same URI will be generated in the XSD
+	 *  and the list will be expanded to include all types generated.
+	 * Any Types referenced with other URIs will cause
+	 *  imports to be produced as appropriate.
+	 * Imports will include a schemaLocation if a Map is provided with an entry
+	 *  of the form key=import target namespace, value=schemaLocation
 	 * @param types a List containing the Types
-	 * @param targetNamespaceURI URI for the target namespace in the XSD
+	 * @param namespaceToSchemaLocation map of target namespace to schema locations or null
 	 * @return a String containing the generated XSD.
 	 * @throws SDOIllegalArgumentException if the XSD could not be generated.
 	 */
 	virtual std::string generate(const TypeList& types,
-		                         const std::string& targetNamespaceURI = "") const = 0;
-	/**
-	 * Generate an XML Schema Declaration (XSD) from Types.
-	 * @param types a List containing the Types
-	 * @param outXsd ostream to write the generated XSD to.
-	 * @throws SDOIllegalArgumentException if the XSD could not be generated.
-	 */
-	virtual void generate(const TypeList& types, std::ostream& outXsd) const = 0;
-	/**
-	 * Generate an XML Schema Declaration (XSD) from Types.
-	 * @param types a List containing the Types
-	 * @param outXsd ostream to write the generated XSD to.
-	 * @param targetNamespaceURI URI for the target namespace in the XSD
-	 * @throws SDOIllegalArgumentException if the XSD could not be generated.
-	 */
-	virtual void generate(const TypeList& types,
-		                  std::ostream& outXsd,
-		                  const std::string& targetNamespaceURI = "") const = 0;
-	/**
-	 * Generate an XML Schema Declaration (XSD) from Types.
-	 * @param types a List containing the Types
-	 * @param fileName file to write the generated XSD to.
-	 * @throws SDOIllegalArgumentException if the XSD could not be generated.
-	 */
-	virtual void generateFile(const TypeList& types,
-		                      const std::string& fileName) const = 0;
-	/**
-	 * Generate an XML Schema Declaration (XSD) from Types.
-	 * @param types a List containing the Types
-	 * @param fileName file to write the generated XSD to.
-	 * @param targetNamespaceURI URI for the target namespace in the XSD
-	 * @throws SDOIllegalArgumentException if the XSD could not be generated.
-	 */
-	virtual void generateFile(const TypeList& types,
-		                      const std::string& fileName,
-		                      const std::string& targetNamespaceURI = "") const = 0;
-
+			                     std::map<std::string, std::string> namespaceToSchemaLocation) const = 0;
 	/**
 	 * Returns the namespace URI as declared in the XSD. If the XSD has
 	 * no namespace URI, then <code>""</code> is returned.

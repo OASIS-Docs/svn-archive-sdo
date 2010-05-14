@@ -44,7 +44,7 @@
 <tr><td class="memItemLeft" align="right" valign="top">static const char *&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoasis_1_1sdo_1_1TypeHelper.html#a40145372c2a01bc89cf97069254e7489">SDOTypeNamespaceURI</a></td></tr>
 </table>
 <hr/><a name="_details"></a><h2>Detailed Description</h2>
-<p>Look up a <a class="el" href="classoasis_1_1sdo_1_1Type.html">Type</a> given the uri and typeName or interfaceClass. <a class="el" href="classoasis_1_1sdo_1_1SDO.html">SDO</a> Types are available through the getType(TypeHelper.SDO_URI, typeName) method. Defines Types from DataObjects. </p>
+<p>Look up a <a class="el" href="classoasis_1_1sdo_1_1Type.html">Type</a> given the uri and typeName or interfaceClass. <a class="el" href="classoasis_1_1sdo_1_1SDO.html">SDO</a> Types are available through the getType(TypeHelper.SDO_URI, typeName) member function. Defines Types from DataObjects. </p>
 <hr/><h2>Member Function Documentation</h2>
 <a class="anchor" id="a63f09c983ce19208eb5bf69b5ecf2582"></a><!-- doxytag: member="oasis::sdo::TypeHelper::define" ref="a63f09c983ce19208eb5bf69b5ecf2582" args="(const DataObjectList &amp;types)=0" -->
 <div class="memitem">
@@ -61,7 +61,7 @@
       </table>
 </div>
 <div class="memdoc">
-<p>Define the list of DataObjects as Types. The Types are available through <a class="el" href="classoasis_1_1sdo_1_1TypeHelper.html#a9c1b2c6b1500391759a158e829d79298">TypeHelper#getType</a> methods. The output list will contain, for every item in the input list, either the <a class="el" href="classoasis_1_1sdo_1_1Type.html">Type</a> newly defined or a pre-existing <a class="el" href="classoasis_1_1sdo_1_1Type.html">Type</a> in case a <a class="el" href="classoasis_1_1sdo_1_1Type.html">Type</a> with the given name already exists, followed by any other types defined as a result of this call. </p>
+<p>Define the list of DataObjects as Types. The Types are available through <a class="el" href="classoasis_1_1sdo_1_1TypeHelper.html#a9c1b2c6b1500391759a158e829d79298">TypeHelper#getType</a>. The output list will contain, for every item in the input list, either the <a class="el" href="classoasis_1_1sdo_1_1Type.html">Type</a> newly defined or a pre-existing <a class="el" href="classoasis_1_1sdo_1_1Type.html">Type</a> in case a <a class="el" href="classoasis_1_1sdo_1_1Type.html">Type</a> with the given name already exists, followed by any other types defined as a result of this call. </p>
 <dl><dt><b>Parameters:</b></dt><dd>
   <table border="0" cellspacing="2" cellpadding="0">
     <tr><td valign="top"></td><td valign="top"><em>types</em>&nbsp;</td><td>a List of DataObjects representing the Types. </td></tr>
@@ -93,7 +93,7 @@
       </table>
 </div>
 <div class="memdoc">
-<p>Define the <a class="el" href="classoasis_1_1sdo_1_1DataObject.html">DataObject</a> as a <a class="el" href="classoasis_1_1sdo_1_1Type.html">Type</a>. The <a class="el" href="classoasis_1_1sdo_1_1Type.html">Type</a> is available through <a class="el" href="classoasis_1_1sdo_1_1TypeHelper.html#a9c1b2c6b1500391759a158e829d79298">TypeHelper#getType</a> methods. If a type with the same name already exists, it is returned and no new definition takes place. If the <code>uri</code> property of the type to be defined is set to <code>""</code>, then the resulting type will have no uri, same as if the <code>uri</code> property was set to <code>null</code>. </p>
+<p>Define the <a class="el" href="classoasis_1_1sdo_1_1DataObject.html">DataObject</a> as a <a class="el" href="classoasis_1_1sdo_1_1Type.html">Type</a>. The <a class="el" href="classoasis_1_1sdo_1_1Type.html">Type</a> is available through <a class="el" href="classoasis_1_1sdo_1_1TypeHelper.html#a9c1b2c6b1500391759a158e829d79298">TypeHelper#getType</a>. If a type with the same name already exists, it is returned and no new definition takes place. If the <code>uri</code> property of the type to be defined is set to <code>""</code>, then the resulting type will have no uri, same as if the <code>uri</code> property was set to <code>null</code>. </p>
 <dl><dt><b>Parameters:</b></dt><dd>
   <table border="0" cellspacing="2" cellpadding="0">
     <tr><td valign="top"></td><td valign="top"><em>type</em>&nbsp;</td><td>the <a class="el" href="classoasis_1_1sdo_1_1DataObject.html">DataObject</a> representing the <a class="el" href="classoasis_1_1sdo_1_1Type.html">Type</a>. </td></tr>

@@ -35,7 +35,7 @@ public:
 	 *  and property.getType() is not ChangeSummaryType.
 	 * <br>Two of these Property values are equal if they are both not
 	 *  {@link DataObject#isSet set}, or set to an equal value
-	 *  dataObject1.get(property).equals(dataObject2.get(property))
+	 *  dataObject1.getString(property) == dataObject2.getString(property)
 	 * <br>If the type is a sequenced type, the sequence entries must be the same.
 	 * This includes only text entries and entries where property.getType().isDataType() is true and
 	 * their relative order must be the same.
@@ -63,14 +63,14 @@ public:
 	 *  and is not a container property, ie !property.getOpposite().isContainment()
 	 * <br>Two of these Property values are equal if they are both not
 	 *  {@link DataObject#isSet set}, or all the DataObjects
-	 *  they refer to are {@link equal(const DataObjectPtr&, const DataObjectPtr&)const equal} in the
+	 *  they refer to are equal in the
 	 *  context of dataObject1 and dataObject2.
 	 * <br>Note that properties to a containing DataObject are not compared
 	 *  which means two DataObject trees can be equal even if their containers are not equal.
 	 * <br>If the type is a sequenced type, the sequence entries must be the same.
 	 *  For each entry x in the sequence where the property is used in the comparison,
-	 *  equal(dataObject1.getSequence().getValue(x),
-	 *   dataObject2.getSequence().getValue(x)) and
+	 *  equal(dataObject1.getSequence().getStringValue(x),
+	 *   dataObject2.getSequence().getStringValue(x)) and
 	 *  dataObject1.getSequence().getProperty(x) ==
 	 *   dataObject2.getSequence().getProperty(x)
 	 *  must be true.

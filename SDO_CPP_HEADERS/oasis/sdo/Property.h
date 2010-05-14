@@ -71,11 +71,11 @@ public:
 	 */
 	virtual bool isContainment() const = 0;
 
- 	/**  isReference is true if the property value is not contained
-	 *
-	 * IsReference returns true if this property represents a DataObjectType,
-	 * and that DataObjectType is not contained. I.E the property value is a pointer
+ 	/**
+	 * Returns whether the Property represents a DataObjectType,
+	 * and that DataObjectType is not contained. I.e. the property value is a pointer
 	 * to a DataObject somewhere else in the graph not an actual value.
+	 * @return <code>true</code> if the Property is not contained
 	 */
 	virtual bool isReference() const = 0;
 

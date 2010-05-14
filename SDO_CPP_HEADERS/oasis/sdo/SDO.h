@@ -33,7 +33,7 @@ public:
     /**
      * Return the built-in HelperContext with the null identifier.
      * <pre>
-     * SDO.getDefaultHelperContext() == SDO.getDefaultHelperContext();
+     * SDO.getDefaultHelperContext() == SDO.getHelperContext("");
      * </pre>
      */
 	static HelperContext& getDefaultHelperContext();

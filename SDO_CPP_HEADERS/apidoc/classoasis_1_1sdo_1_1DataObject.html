@@ -186,15 +186,15 @@ Inheritance diagram for DataObject:</div>
 <p>Each data object holds its data as a series of <a class="el" href="classoasis_1_1sdo_1_1Property.html">Properties</a>. Properties can be accessed by name, property index, or using the property meta object itself. A data object can also contain references to other data objects, through reference-type Properties. </p>
 <p>A data object has a series of convenience accessors for its Properties. These methods either use a path (String), a property index, or the <a class="el" href="classoasis_1_1sdo_1_1Property.html">property's meta object</a> itself, to identify the property. Some examples of the path-based accessors are as follows: </p>
 <pre>
- <a class="el" href="classoasis_1_1sdo_1_1DataObject.html">DataObject</a> company = ...;
- company.getString("name");                       is the same as company.getString(company.getType().getProperty("name"))
- company.setString("name", "acme");
- company.getString("department.0/name")           is the same as ((<a class="el" href="classoasis_1_1sdo_1_1DataObject.html">DataObject</a>)((List)company.getString("department")).get(0)).get("name")
+ DataObjectPtr company = ...;
+ company-&gt;getString("name");                       is the same as company-&gt;getString(company-&gt;<a class="el" href="classoasis_1_1sdo_1_1DataObject.html#a87c317e29605c344ba930d138fca2b10">getType()</a>.getProperty("name"))
+ company-&gt;setString("name", "acme");
+ company-&gt;getString("department.0/name")           is the same as ((company-&gt;getList("department")).getDataObject(0))-&gt;getString("name")
                                                   .n  indexes from 0 ... implies the name property of the first department
- company.getString("department[1]/name")          [] indexes from 1 ... implies the name property of the first department
- company.getDataObject("department[number=123]")  returns the first department where number=123
- company.getDataObject("..")                      returns the containing data object
- company.getDataObject("/")                       returns the root containing data object
+ company-&gt;getString("department[1]/name")          [] indexes from 1 ... implies the name property of the first department
+ company-&gt;getDataObject("department[number=123]")  returns the first department where number=123
+ company-&gt;getDataObject("..")                      returns the containing data object
+ company-&gt;getDataObject("/")                       returns the root containing data object
  *</pre> <p>There are specific accessors for the primitive types and commonly used data types like String, Date, List. </p>
 <hr/><h2>Member Function Documentation</h2>
 <a class="anchor" id="a5eeb94d22b8366d1b68d0614384802fe"></a><!-- doxytag: member="oasis::sdo::DataObject::clear" ref="a5eeb94d22b8366d1b68d0614384802fe" args="()=0" -->
@@ -286,7 +286,7 @@ Inheritance diagram for DataObject:</div>
 <dl><dt><b>Parameters:</b></dt><dd>
   <table border="0" cellspacing="2" cellpadding="0">
     <tr><td valign="top"></td><td valign="top"><em>propertyIndex</em>&nbsp;</td><td>the index of the specified containment property. </td></tr>
-    <tr><td valign="top"></td><td valign="top"><em>namespaceURI</em>&nbsp;</td><td>the namespace URI of the package containing the type of object to be created. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>namespaceURI</em>&nbsp;</td><td>the namespace URI of the type of object to be created. </td></tr>
     <tr><td valign="top"></td><td valign="top"><em>typeName</em>&nbsp;</td><td>the name of a type in the specified package. </td></tr>
   </table>
   </dd>
@@ -332,7 +332,7 @@ Inheritance diagram for DataObject:</div>
 <dl><dt><b>Parameters:</b></dt><dd>
   <table border="0" cellspacing="2" cellpadding="0">
     <tr><td valign="top"></td><td valign="top"><em>propertyName</em>&nbsp;</td><td>the name of the specified containment property. </td></tr>
-    <tr><td valign="top"></td><td valign="top"><em>namespaceURI</em>&nbsp;</td><td>the namespace URI of the package containing the type of object to be created. </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>namespaceURI</em>&nbsp;</td><td>the namespace URI of the type of object to be created. </td></tr>
     <tr><td valign="top"></td><td valign="top"><em>typeName</em>&nbsp;</td><td>the name of a type in the specified package. </td></tr>
   </table>
   </dd>

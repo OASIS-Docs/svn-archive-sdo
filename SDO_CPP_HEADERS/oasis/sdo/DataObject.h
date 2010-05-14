@@ -43,15 +43,15 @@ class DataObjectList;
  * or the {@link Property property's meta object} itself, to identify the property.
  * Some examples of the path-based accessors are as follows:
  *<pre>
- * DataObject company = ...;
- * company.getString("name");                       is the same as company.getString(company.getType().getProperty("name"))
- * company.setString("name", "acme");
- * company.getString("department.0/name")           is the same as ((DataObject)((List)company.getString("department")).get(0)).get("name")
+ * DataObjectPtr company = ...;
+ * company->getString("name");                       is the same as company->getString(company->getType().getProperty("name"))
+ * company->setString("name", "acme");
+ * company->getString("department.0/name")           is the same as ((company->getList("department")).getDataObject(0))->getString("name")
  *                                                  .n  indexes from 0 ... implies the name property of the first department
- * company.getString("department[1]/name")          [] indexes from 1 ... implies the name property of the first department
- * company.getDataObject("department[number=123]")  returns the first department where number=123
- * company.getDataObject("..")                      returns the containing data object
- * company.getDataObject("/")                       returns the root containing data object
+ * company->getString("department[1]/name")          [] indexes from 1 ... implies the name property of the first department
+ * company->getDataObject("department[number=123]")  returns the first department where number=123
+ * company->getDataObject("..")                      returns the containing data object
+ * company->getDataObject("/")                       returns the root containing data object
  *</pre>
  * <p> There are specific accessors for the primitive types and commonly used data types like
  * String, Date, List.
@@ -1002,7 +1002,7 @@ public:
      * The type of the created object is specified by the packageURI and typeName arguments.
      * The specified type must be a compatible target for the property identified by propertyName.
      * @param propertyName the name of the specified containment property.
-     * @param namespaceURI the namespace URI of the package containing the type of object to be created.
+     * @param namespaceURI the namespace URI of the type of object to be created.
      * @param typeName the name of a type in the specified package.
      * @return the created data object.
      * @see #createDataObject(const std::string&)
@@ -1017,7 +1017,7 @@ public:
      * The type of the created object is specified by the packageURI and typeName arguments.
      * The specified type must be a compatible target for the property identified by propertyIndex.
      * @param propertyIndex the index of the specified containment property.
-     * @param namespaceURI the namespace URI of the package containing the type of object to be created.
+     * @param namespaceURI the namespace URI of the type of object to be created.
      * @param typeName the name of a type in the specified package.
      * @return the created data object.
      * @see #createDataObject(size_t)

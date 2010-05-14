@@ -33,7 +33,7 @@ class Type : public DataObject {
 public:
 	/** \enum Types
 	 *
-	 * This is the enumerator for all DataType types. All DataObjectType types
+	 * The enumerator for all DataType and abstract types. All DataObjectType types
 	 * appear as a Type::Types of DataObjectType.
 	 * otherTypes, ChangeSumamryType and TextType are not used by client code.
 	 */
@@ -64,7 +64,7 @@ public:
 		UnsignedLongType,
 		UnsignedShortType,
 		TypeType,
-		ProptertyType,
+		PropertyType,
 		WrapperType,
 		num_types
 	};
@@ -159,9 +159,10 @@ public:
 	 */
     virtual const Property& getProperty(size_t index) const = 0;
 
-	/**  getPropertyIndex returns an index
-	 *
+	/**
 	 * This member function returns a property index for a named property
+	 * @param propertyName name of the property to get the index for
+	 * @return the index of the specified index.
 	 */
 	virtual size_t getPropertyIndex(const char * propertyName) const = 0;
 
@@ -182,7 +183,7 @@ public:
 	 * dataObject.getInstanceProperties() must be the same as
 	 * dataObject.getType().getProperties() for any DataObject dataObject of this Type.
 	 * @return true if this Type allows open content.
-	   */
+	 */
 	virtual bool isOpen() const = 0;
 
 	/**

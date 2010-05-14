@@ -27,7 +27,7 @@ class DataObjectList;
 /**
  * Look up a Type given the uri and typeName or interfaceClass.
  * SDO Types are available through the
- *   getType(TypeHelper.SDO_URI, typeName) method.
+ *   getType(TypeHelper.SDO_URI, typeName) member function.
  * Defines Types from DataObjects.
  */
 class TypeHelper {
@@ -89,7 +89,7 @@ public:
 
 	/**
 	 * Define the DataObject as a Type.
-	 * The Type is available through {@link TypeHelper#getType} methods.
+	 * The Type is available through {@link TypeHelper#getType}.
 	 * If a type with the same name already exists, it is returned and no new definition takes place.
 	 * If the <code>uri</code> property of the type to be defined is set to <code>""</code>, then the
 	 * resulting type will have no uri, same as if the <code>uri</code> property was set to <code>null</code>.
@@ -101,7 +101,7 @@ public:
 
 	/**
 	 * Define the list of DataObjects as Types.
-	 * The Types are available through {@link TypeHelper#getType} methods.
+	 * The Types are available through {@link TypeHelper#getType}.
 	 * The output list will contain, for every item in the input list, either
 	 * the Type newly defined or a pre-existing Type in case a Type with the
 	 * given name already exists,  followed by any other types defined as a

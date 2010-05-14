@@ -173,6 +173,7 @@
 <tr><td class="memItemLeft" align="right" valign="top">virtual bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoasis_1_1sdo_1_1Sequence.html#aea79a560cc687cd4f1ccc771efe48a0f">addText</a> (const std::string text)=0</td></tr>
 <tr><td class="memItemLeft" align="right" valign="top">virtual bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoasis_1_1sdo_1_1Sequence.html#a57c981fa94214898a343e8ab1e138cf3">addText</a> (size_t index, const std::string text)=0</td></tr>
 <tr><td class="memItemLeft" align="right" valign="top">virtual bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoasis_1_1sdo_1_1Sequence.html#a45eb83c0b1e5773768a57c48a42b8917">setText</a> (size_t index, const std::string text)=0</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">virtual std::string&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoasis_1_1sdo_1_1Sequence.html#a0856f2a2c0c8f49757291e4f8d67243d">getText</a> (size_t index) const =0</td></tr>
 <tr><td class="memItemLeft" align="right" valign="top">virtual bool&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoasis_1_1sdo_1_1Sequence.html#a59bf9f3dd25cda4920809135044dab80">isText</a> (size_t index) const =0</td></tr>
 </table>
 <hr/><a name="_details"></a><h2>Detailed Description</h2>
@@ -4450,6 +4451,32 @@
   </dd>
 </dl>
 <dl class="return"><dt><b>Returns:</b></dt><dd>the value as a <code>string</code> for the given entry index. </dd></dl>
+
+</div>
+</div>
+<a class="anchor" id="a0856f2a2c0c8f49757291e4f8d67243d"></a><!-- doxytag: member="oasis::sdo::Sequence::getText" ref="a0856f2a2c0c8f49757291e4f8d67243d" args="(size_t index) const =0" -->
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual std::string getText </td>
+          <td>(</td>
+          <td class="paramtype">size_t&nbsp;</td>
+          <td class="paramname"> <em>index</em></td>
+          <td>&nbsp;)&nbsp;</td>
+          <td> const<code> [pure virtual]</code></td>
+        </tr>
+      </table>
+</div>
+<div class="memdoc">
+<p>Returns the text entry at the given index. </p>
+<dl><dt><b>Parameters:</b></dt><dd>
+  <table border="0" cellspacing="2" cellpadding="0">
+    <tr><td valign="top"></td><td valign="top"><em>index</em>&nbsp;</td><td>the index at which to get the entry. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="return"><dt><b>Returns:</b></dt><dd>the text at the specified index. </dd></dl>
 
 </div>
 </div>

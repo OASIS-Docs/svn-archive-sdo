@@ -35,7 +35,7 @@ public:
      *       (copiedDataObject.get(property) equals() dataObject.get(property)), or
      *       a List where each member is equal to the member at the
      *       same index in dataObject for multi-valued Properties
-     *        copiedDataObject.getList(property).get(i) equals() dataObject.getList(property).get(i)
+     *        copiedDataObject.getList(property).get(i) == dataObject.getList(property).get(i)
      *   The copied Object is unset for each Property where
      *       property.getType().isDataType() is false
      *       since they are not copied.

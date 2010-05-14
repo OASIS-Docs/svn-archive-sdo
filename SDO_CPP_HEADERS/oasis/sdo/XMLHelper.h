@@ -147,7 +147,7 @@ public:
 	 * @param dataObject specifies DataObject to be saved
 	 * @param rootElementURI the Target Namespace URI of the root XML element
 	 * @param rootElementName the Name of the root XML element
-	 * @return XMLDocument a new XMLDocument set with the specified parameters.
+	 * @return a new XMLDocument set with the specified parameters.
 	 */
 	virtual XMLDocumentPtr createDocument(const DataObjectPtr& dataObject,
 		                                  const std::string& rootElementURI,

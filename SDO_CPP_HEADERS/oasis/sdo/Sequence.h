@@ -1037,7 +1037,12 @@ public:
 	 * @param text new value of the entry.
 	 */
 	virtual bool setText(size_t index, const std::string text) = 0;
-
+	/**
+	 * Returns the text entry at the given index.
+	 * @param index the index at which to get the entry.
+	 * @return the text at the specified index.
+	 */
+	virtual std::string getText(size_t index) const = 0;
 	/**
 	 * Returns whether the entery at the specified index is text.
 	 * @param index the index at which to test the entry.

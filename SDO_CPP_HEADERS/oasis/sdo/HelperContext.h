@@ -19,7 +19,7 @@ namespace sdo {
 
 /**
  * This interface represents a helper execution context.
- * The set of helpers returned by the methods in this interface have visibility
+ * The set of helpers returned by the member functions in this interface have visibility
  * to the same SDO metadata, that is, they execute in the same "scope".
  */
 class HelperContext {
@@ -68,13 +68,13 @@ public:
 	 * Consider object O1, where O1.getType() is T1 and where
 	 * T1.getHelperContext() is C1 and Consider a context C2 that defines a
 	 * Type, T2, that is compatible to T1, then
-	 * DataObjectPtr O2 = C2..import(O1); returns a DataObjectPtr O2
+	 * DataObjectPtr O2 = C2.import(O1); returns a DataObjectPtr O2
 	 * such that
 	 * 1.	O2.getType() is T2
-	 * 2.	If P1.getType().isDataType() is true then O1.get(P1)==O2.get(P2)
+	 * 2.	If P1.getType().isDataType() is true then O1.getString(P1)==O2.getString(P2)
 	 * 3.	If P1.getType().isDataType() is false, then
-	 *          if O1.get(P1) is null, O2.get(P2) is null,
-	 *          otherwise O2.get(P2)==C2.project(O1.get(P1))
+	 *          if O1.isNull(P1) is true, O2.isNull(P2) is true,
+	 *          otherwise O2.getDateObject(P2)==C2.import(O1.getDataObject(P1))
 	 *
 	 * If O1 and O2 are both sequenced, then the order of the elements in the
 	 * sequences will match.

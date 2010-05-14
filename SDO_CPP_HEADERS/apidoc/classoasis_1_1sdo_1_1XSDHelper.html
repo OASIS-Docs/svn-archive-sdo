@@ -38,11 +38,7 @@
 <tr><td class="memItemLeft" align="right" valign="top">virtual const <a class="el" href="classoasis_1_1sdo_1_1TypeList.html">TypeList</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoasis_1_1sdo_1_1XSDHelper.html#aaf5be89e3cfa12bcb91650f64172f0ac">define</a> (std::istream &amp;schema)=0</td></tr>
 <tr><td class="memItemLeft" align="right" valign="top">virtual const <a class="el" href="classoasis_1_1sdo_1_1TypeList.html">TypeList</a> &amp;&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoasis_1_1sdo_1_1XSDHelper.html#aea9e325c38b4dee0cf87cf7c468f9bdf">define</a> (const std::string &amp;schema)=0</td></tr>
 <tr><td class="memItemLeft" align="right" valign="top">virtual std::string&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoasis_1_1sdo_1_1XSDHelper.html#a9850ea730a6a23c4a94b79968dcd73c4">generate</a> (const <a class="el" href="classoasis_1_1sdo_1_1TypeList.html">TypeList</a> &amp;types) const =0</td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">virtual std::string&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoasis_1_1sdo_1_1XSDHelper.html#af32d0385f08ca169e870eb9332b92de3">generate</a> (const <a class="el" href="classoasis_1_1sdo_1_1TypeList.html">TypeList</a> &amp;types, const std::string &amp;targetNamespaceURI=&quot;&quot;) const =0</td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">virtual void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoasis_1_1sdo_1_1XSDHelper.html#aa76344e6b3288e6b265a9d3d4b97dcac">generate</a> (const <a class="el" href="classoasis_1_1sdo_1_1TypeList.html">TypeList</a> &amp;types, std::ostream &amp;outXsd) const =0</td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">virtual void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoasis_1_1sdo_1_1XSDHelper.html#a17e1dea1ce81bb04cece6727dd93367c">generate</a> (const <a class="el" href="classoasis_1_1sdo_1_1TypeList.html">TypeList</a> &amp;types, std::ostream &amp;outXsd, const std::string &amp;targetNamespaceURI=&quot;&quot;) const =0</td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">virtual void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoasis_1_1sdo_1_1XSDHelper.html#a5ee46f636d118d3ddded5724e6ae58b0">generateFile</a> (const <a class="el" href="classoasis_1_1sdo_1_1TypeList.html">TypeList</a> &amp;types, const std::string &amp;fileName) const =0</td></tr>
-<tr><td class="memItemLeft" align="right" valign="top">virtual void&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoasis_1_1sdo_1_1XSDHelper.html#ac5455b3c0dd37b836be3fe0d8f977bc6">generateFile</a> (const <a class="el" href="classoasis_1_1sdo_1_1TypeList.html">TypeList</a> &amp;types, const std::string &amp;fileName, const std::string &amp;targetNamespaceURI=&quot;&quot;) const =0</td></tr>
+<tr><td class="memItemLeft" align="right" valign="top">virtual std::string&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoasis_1_1sdo_1_1XSDHelper.html#a595872438ffbeb6249c6081a78a586b8">generate</a> (const <a class="el" href="classoasis_1_1sdo_1_1TypeList.html">TypeList</a> &amp;types, std::map&lt; std::string, std::string &gt; namespaceToSchemaLocation) const =0</td></tr>
 <tr><td class="memItemLeft" align="right" valign="top">virtual const std::string&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoasis_1_1sdo_1_1XSDHelper.html#aae22d5da00097eb5ccbcb85e8a32a0c1">getNamespaceURI</a> (const <a class="el" href="classoasis_1_1sdo_1_1Type.html">Type</a> &amp;type) const =0</td></tr>
 <tr><td class="memItemLeft" align="right" valign="top">virtual const std::string&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoasis_1_1sdo_1_1XSDHelper.html#a22d884cfe6875fb19ca5e02a4a260d59">getNamespaceURI</a> (const <a class="el" href="classoasis_1_1sdo_1_1Property.html">Property</a> &amp;property) const =0</td></tr>
 <tr><td class="memItemLeft" align="right" valign="top">virtual const std::string&nbsp;</td><td class="memItemRight" valign="bottom"><a class="el" href="classoasis_1_1sdo_1_1XSDHelper.html#aab34426a30fd31d24ec7ddd0bd0dba7e">getLocalName</a> (const <a class="el" href="classoasis_1_1sdo_1_1Type.html">Type</a> &amp;type) const =0</td></tr>
@@ -75,7 +71,7 @@
       </table>
 </div>
 <div class="memdoc">
-<p>Define the XML Schema as Types. The Types are available through <a class="el" href="classoasis_1_1sdo_1_1TypeHelper.html#a9c1b2c6b1500391759a158e829d79298">TypeHelper#getType</a> methods. </p>
+<p>Define the XML Schema as Types. The Types are available through <a class="el" href="classoasis_1_1sdo_1_1TypeHelper.html#a9c1b2c6b1500391759a158e829d79298">TypeHelper#getType</a>. </p>
 <dl><dt><b>Parameters:</b></dt><dd>
   <table border="0" cellspacing="2" cellpadding="0">
     <tr><td valign="top"></td><td valign="top"><em>schema</em>&nbsp;</td><td>the XML Schema. </td></tr>
@@ -107,7 +103,7 @@
       </table>
 </div>
 <div class="memdoc">
-<p>Define the XML Schema as Types. The Types are available through <a class="el" href="classoasis_1_1sdo_1_1TypeHelper.html#a9c1b2c6b1500391759a158e829d79298">TypeHelper#getType</a> methods. </p>
+<p>Define the XML Schema as Types. The Types are available through <a class="el" href="classoasis_1_1sdo_1_1TypeHelper.html#a9c1b2c6b1500391759a158e829d79298">TypeHelper#getType</a>. </p>
 <dl><dt><b>Parameters:</b></dt><dd>
   <table border="0" cellspacing="2" cellpadding="0">
     <tr><td valign="top"></td><td valign="top"><em>schema</em>&nbsp;</td><td>istream to read the XML Schema from. </td></tr>
@@ -139,7 +135,7 @@
       </table>
 </div>
 <div class="memdoc">
-<p>Define the XML Schema as Types. The Types are available through <a class="el" href="classoasis_1_1sdo_1_1TypeHelper.html#a9c1b2c6b1500391759a158e829d79298">TypeHelper#getType</a> methods. </p>
+<p>Define the XML Schema as Types. The Types are available through <a class="el" href="classoasis_1_1sdo_1_1TypeHelper.html#a9c1b2c6b1500391759a158e829d79298">TypeHelper#getType</a>. </p>
 <dl><dt><b>Parameters:</b></dt><dd>
   <table border="0" cellspacing="2" cellpadding="0">
     <tr><td valign="top"></td><td valign="top"><em>schemaFile</em>&nbsp;</td><td>file to read the XML Schema from. </td></tr>
@@ -156,96 +152,7 @@
 
 </div>
 </div>
-<a class="anchor" id="a17e1dea1ce81bb04cece6727dd93367c"></a><!-- doxytag: member="oasis::sdo::XSDHelper::generate" ref="a17e1dea1ce81bb04cece6727dd93367c" args="(const TypeList &amp;types, std::ostream &amp;outXsd, const std::string &amp;targetNamespaceURI=&quot;&quot;) const =0" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">virtual void generate </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="classoasis_1_1sdo_1_1TypeList.html">TypeList</a> &amp;&nbsp;</td>
-          <td class="paramname"> <em>types</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::ostream &amp;&nbsp;</td>
-          <td class="paramname"> <em>outXsd</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const std::string &amp;&nbsp;</td>
-          <td class="paramname"> <em>targetNamespaceURI</em> = <code>&quot;&quot;</code></td><td>&nbsp;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td><td> const<code> [pure virtual]</code></td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
-<p>Generate an XML Schema Declaration (XSD) from Types. </p>
-<dl><dt><b>Parameters:</b></dt><dd>
-  <table border="0" cellspacing="2" cellpadding="0">
-    <tr><td valign="top"></td><td valign="top"><em>types</em>&nbsp;</td><td>a List containing the Types </td></tr>
-    <tr><td valign="top"></td><td valign="top"><em>outXsd</em>&nbsp;</td><td>ostream to write the generated XSD to. </td></tr>
-    <tr><td valign="top"></td><td valign="top"><em>targetNamespaceURI</em>&nbsp;</td><td>URI for the target namespace in the XSD </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl><dt><b>Exceptions:</b></dt><dd>
-  <table border="0" cellspacing="2" cellpadding="0">
-    <tr><td valign="top"></td><td valign="top"><em><a class="el" href="classoasis_1_1sdo_1_1SDOIllegalArgumentException.html">SDOIllegalArgumentException</a></em>&nbsp;</td><td>if the XSD could not be generated. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a class="anchor" id="aa76344e6b3288e6b265a9d3d4b97dcac"></a><!-- doxytag: member="oasis::sdo::XSDHelper::generate" ref="aa76344e6b3288e6b265a9d3d4b97dcac" args="(const TypeList &amp;types, std::ostream &amp;outXsd) const =0" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">virtual void generate </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="classoasis_1_1sdo_1_1TypeList.html">TypeList</a> &amp;&nbsp;</td>
-          <td class="paramname"> <em>types</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::ostream &amp;&nbsp;</td>
-          <td class="paramname"> <em>outXsd</em></td><td>&nbsp;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td><td> const<code> [pure virtual]</code></td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
-<p>Generate an XML Schema Declaration (XSD) from Types. </p>
-<dl><dt><b>Parameters:</b></dt><dd>
-  <table border="0" cellspacing="2" cellpadding="0">
-    <tr><td valign="top"></td><td valign="top"><em>types</em>&nbsp;</td><td>a List containing the Types </td></tr>
-    <tr><td valign="top"></td><td valign="top"><em>outXsd</em>&nbsp;</td><td>ostream to write the generated XSD to. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl><dt><b>Exceptions:</b></dt><dd>
-  <table border="0" cellspacing="2" cellpadding="0">
-    <tr><td valign="top"></td><td valign="top"><em><a class="el" href="classoasis_1_1sdo_1_1SDOIllegalArgumentException.html">SDOIllegalArgumentException</a></em>&nbsp;</td><td>if the XSD could not be generated. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a class="anchor" id="af32d0385f08ca169e870eb9332b92de3"></a><!-- doxytag: member="oasis::sdo::XSDHelper::generate" ref="af32d0385f08ca169e870eb9332b92de3" args="(const TypeList &amp;types, const std::string &amp;targetNamespaceURI=&quot;&quot;) const =0" -->
+<a class="anchor" id="a595872438ffbeb6249c6081a78a586b8"></a><!-- doxytag: member="oasis::sdo::XSDHelper::generate" ref="a595872438ffbeb6249c6081a78a586b8" args="(const TypeList &amp;types, std::map&lt; std::string, std::string &gt; namespaceToSchemaLocation) const =0" -->
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
@@ -258,8 +165,8 @@
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const std::string &amp;&nbsp;</td>
-          <td class="paramname"> <em>targetNamespaceURI</em> = <code>&quot;&quot;</code></td><td>&nbsp;</td>
+          <td class="paramtype">std::map&lt; std::string, std::string &gt;&nbsp;</td>
+          <td class="paramname"> <em>namespaceToSchemaLocation</em></td><td>&nbsp;</td>
         </tr>
         <tr>
           <td></td>
@@ -269,11 +176,11 @@
       </table>
 </div>
 <div class="memdoc">
-<p>Generate an XML Schema Declaration (XSD) from Types. </p>
+<p>Generate an XML Schema Declaration (XSD) from Types. Round trip from <a class="el" href="classoasis_1_1sdo_1_1SDO.html">SDO</a> to XSD to <a class="el" href="classoasis_1_1sdo_1_1SDO.html">SDO</a> is supported. Round trip from XSD to <a class="el" href="classoasis_1_1sdo_1_1SDO.html">SDO</a> to XSD is not supported. Use the original schema if one exists instead of generating a new one, as the generated XSD validates a different set of documents than the original XSD. Generating an XSD does not affect the <a class="el" href="classoasis_1_1sdo_1_1XSDHelper.html">XSDHelper</a> or the Types. The Types must all have the same URI. The result is a String containing the generated XSD. All Types referenced with the same URI will be generated in the XSD and the list will be expanded to include all types generated. Any Types referenced with other URIs will cause imports to be produced as appropriate. Imports will include a schemaLocation if a Map is provided with an entry of the form key=import target namespace, value=schemaLocation </p>
 <dl><dt><b>Parameters:</b></dt><dd>
   <table border="0" cellspacing="2" cellpadding="0">
     <tr><td valign="top"></td><td valign="top"><em>types</em>&nbsp;</td><td>a List containing the Types </td></tr>
-    <tr><td valign="top"></td><td valign="top"><em>targetNamespaceURI</em>&nbsp;</td><td>URI for the target namespace in the XSD </td></tr>
+    <tr><td valign="top"></td><td valign="top"><em>namespaceToSchemaLocation</em>&nbsp;</td><td>map of target namespace to schema locations or null </td></tr>
   </table>
   </dd>
 </dl>
@@ -302,7 +209,7 @@
       </table>
 </div>
 <div class="memdoc">
-<p>Generate an XML Schema Declaration (XSD) from Types. </p>
+<p>Generate an XML Schema Declaration (XSD) from Types. Same as generate(types, null); </p>
 <dl><dt><b>Parameters:</b></dt><dd>
   <table border="0" cellspacing="2" cellpadding="0">
     <tr><td valign="top"></td><td valign="top"><em>types</em>&nbsp;</td><td>a List containing the Types </td></tr>
@@ -310,95 +217,6 @@
   </dd>
 </dl>
 <dl class="return"><dt><b>Returns:</b></dt><dd>a String containing the generated XSD. </dd></dl>
-<dl><dt><b>Exceptions:</b></dt><dd>
-  <table border="0" cellspacing="2" cellpadding="0">
-    <tr><td valign="top"></td><td valign="top"><em><a class="el" href="classoasis_1_1sdo_1_1SDOIllegalArgumentException.html">SDOIllegalArgumentException</a></em>&nbsp;</td><td>if the XSD could not be generated. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a class="anchor" id="ac5455b3c0dd37b836be3fe0d8f977bc6"></a><!-- doxytag: member="oasis::sdo::XSDHelper::generateFile" ref="ac5455b3c0dd37b836be3fe0d8f977bc6" args="(const TypeList &amp;types, const std::string &amp;fileName, const std::string &amp;targetNamespaceURI=&quot;&quot;) const =0" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">virtual void generateFile </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="classoasis_1_1sdo_1_1TypeList.html">TypeList</a> &amp;&nbsp;</td>
-          <td class="paramname"> <em>types</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const std::string &amp;&nbsp;</td>
-          <td class="paramname"> <em>fileName</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const std::string &amp;&nbsp;</td>
-          <td class="paramname"> <em>targetNamespaceURI</em> = <code>&quot;&quot;</code></td><td>&nbsp;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td><td> const<code> [pure virtual]</code></td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
-<p>Generate an XML Schema Declaration (XSD) from Types. </p>
-<dl><dt><b>Parameters:</b></dt><dd>
-  <table border="0" cellspacing="2" cellpadding="0">
-    <tr><td valign="top"></td><td valign="top"><em>types</em>&nbsp;</td><td>a List containing the Types </td></tr>
-    <tr><td valign="top"></td><td valign="top"><em>fileName</em>&nbsp;</td><td>file to write the generated XSD to. </td></tr>
-    <tr><td valign="top"></td><td valign="top"><em>targetNamespaceURI</em>&nbsp;</td><td>URI for the target namespace in the XSD </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl><dt><b>Exceptions:</b></dt><dd>
-  <table border="0" cellspacing="2" cellpadding="0">
-    <tr><td valign="top"></td><td valign="top"><em><a class="el" href="classoasis_1_1sdo_1_1SDOIllegalArgumentException.html">SDOIllegalArgumentException</a></em>&nbsp;</td><td>if the XSD could not be generated. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a class="anchor" id="a5ee46f636d118d3ddded5724e6ae58b0"></a><!-- doxytag: member="oasis::sdo::XSDHelper::generateFile" ref="a5ee46f636d118d3ddded5724e6ae58b0" args="(const TypeList &amp;types, const std::string &amp;fileName) const =0" -->
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">virtual void generateFile </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="classoasis_1_1sdo_1_1TypeList.html">TypeList</a> &amp;&nbsp;</td>
-          <td class="paramname"> <em>types</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const std::string &amp;&nbsp;</td>
-          <td class="paramname"> <em>fileName</em></td><td>&nbsp;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td><td> const<code> [pure virtual]</code></td>
-        </tr>
-      </table>
-</div>
-<div class="memdoc">
-<p>Generate an XML Schema Declaration (XSD) from Types. </p>
-<dl><dt><b>Parameters:</b></dt><dd>
-  <table border="0" cellspacing="2" cellpadding="0">
-    <tr><td valign="top"></td><td valign="top"><em>types</em>&nbsp;</td><td>a List containing the Types </td></tr>
-    <tr><td valign="top"></td><td valign="top"><em>fileName</em>&nbsp;</td><td>file to write the generated XSD to. </td></tr>
-  </table>
-  </dd>
-</dl>
 <dl><dt><b>Exceptions:</b></dt><dd>
   <table border="0" cellspacing="2" cellpadding="0">
     <tr><td valign="top"></td><td valign="top"><em><a class="el" href="classoasis_1_1sdo_1_1SDOIllegalArgumentException.html">SDOIllegalArgumentException</a></em>&nbsp;</td><td>if the XSD could not be generated. </td></tr>
