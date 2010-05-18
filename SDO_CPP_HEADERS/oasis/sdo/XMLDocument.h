@@ -23,23 +23,29 @@ namespace sdo {
  * Represents an XML Document containing a tree of DataObjects.
  *
  * An example XMLDocument fragment is:
+ * <pre>
  * <?xml version="1.0"?>
- * <purchaseOrder orderDate="1999-10-20">
+ * &lt;purchaseOrder orderDate="1999-10-20">
+ * </pre>
  *
  * created from this XML Schema fragment:
+ * <pre>
  * <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
  *   <xsd:element name="purchaseOrder" type="PurchaseOrderType"/>
  *   <xsd:complexType name="PurchaseOrderType">
+ * </pre>
  *
  * Upon loading this XMLDocument:
- *   DataObject is an instance of Type PurchaseOrderType.
- *   RootElementURI is null because the XSD has no targetNamespace URI.
- *   RootElementName is purchaseOrder.
- *   Encoding is null because the document did not specify an encoding.
- *   XMLDeclaration is true because the document contained an XML declaration.
- *   XMLVersion is 1.0
- *   SchemaLocation and noNamespaceSchemaLocation are null because they are
- *     not specified in the document.
+ * <ul>
+ * <li>  DataObject is an instance of Type PurchaseOrderType. </li>
+ * <li>  RootElementURI is null because the XSD has no targetNamespace URI. </li>
+ * <li>  RootElementName is purchaseOrder. </li>
+ * <li>  Encoding is null because the document did not specify an encoding. </li>
+ * <li>  XMLDeclaration is true because the document contained an XML declaration. </li>
+ * <li>  XMLVersion is 1.0 </li>
+ * <li>  SchemaLocation and noNamespaceSchemaLocation are null because they are
+ *     not specified in the document. </li>
+ * </ul>
  *
  * When saving the root element, if the type of the root dataObject is not the
  *   type of global element specified by rootElementURI and rootElementName,

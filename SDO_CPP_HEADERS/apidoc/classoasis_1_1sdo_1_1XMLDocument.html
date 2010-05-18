@@ -50,9 +50,32 @@
 </table>
 <hr/><a name="_details"></a><h2>Detailed Description</h2>
 <p>Represents an XML Document containing a tree of DataObjects.</p>
-<p>An example <a class="el" href="classoasis_1_1sdo_1_1XMLDocument.html">XMLDocument</a> fragment is: &lt;?xml version="1.0"?&gt; &lt;purchaseOrder orderdate="1999-10-20"&gt;</p>
-<p>created from this XML Schema fragment: &lt;xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"&gt; &lt;xsd:element name="purchaseOrder" type="PurchaseOrderType"/&gt; &lt;xsd:complexType name="PurchaseOrderType"&gt;</p>
-<p>Upon loading this <a class="el" href="classoasis_1_1sdo_1_1XMLDocument.html">XMLDocument</a>: <a class="el" href="classoasis_1_1sdo_1_1DataObject.html">DataObject</a> is an instance of <a class="el" href="classoasis_1_1sdo_1_1Type.html">Type</a> PurchaseOrderType. RootElementURI is null because the XSD has no targetNamespace URI. RootElementName is purchaseOrder. Encoding is null because the document did not specify an encoding. XMLDeclaration is true because the document contained an XML declaration. XMLVersion is 1.0 SchemaLocation and noNamespaceSchemaLocation are null because they are not specified in the document.</p>
+<p>An example <a class="el" href="classoasis_1_1sdo_1_1XMLDocument.html">XMLDocument</a> fragment is: </p>
+<pre>
+ &lt;?xml version="1.0"?&gt;
+ &lt;purchaseOrder orderDate="1999-10-20"&gt;
+ </pre><p>created from this XML Schema fragment: </p>
+<pre>
+ &lt;xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"&gt;
+   &lt;xsd:element name="purchaseOrder" type="PurchaseOrderType"/&gt;
+   &lt;xsd:complexType name="PurchaseOrderType"&gt;
+ </pre><p>Upon loading this <a class="el" href="classoasis_1_1sdo_1_1XMLDocument.html">XMLDocument</a>: </p>
+<ul>
+<li>
+<a class="el" href="classoasis_1_1sdo_1_1DataObject.html">DataObject</a> is an instance of <a class="el" href="classoasis_1_1sdo_1_1Type.html">Type</a> PurchaseOrderType.  </li>
+<li>
+RootElementURI is null because the XSD has no targetNamespace URI.  </li>
+<li>
+RootElementName is purchaseOrder.  </li>
+<li>
+Encoding is null because the document did not specify an encoding.  </li>
+<li>
+XMLDeclaration is true because the document contained an XML declaration.  </li>
+<li>
+XMLVersion is 1.0  </li>
+<li>
+SchemaLocation and noNamespaceSchemaLocation are null because they are not specified in the document.  </li>
+</ul>
 <p>When saving the root element, if the type of the root dataObject is not the type of global element specified by rootElementURI and rootElementName, or if a global element does not exist for rootElementURI and rootElementName, then an xsi:type declaration is written to record the root DataObject's <a class="el" href="classoasis_1_1sdo_1_1Type.html">Type</a>.</p>
 <p>When loading the root element and an xsi:type declaration is found it is used as the type of the root <a class="el" href="classoasis_1_1sdo_1_1DataObject.html">DataObject</a>. In this case, if validation is not being performed, it is not an error if the rootElementName is not a global element. </p>
 <hr/><h2>Member Function Documentation</h2>
